@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies & Build Outputs
+node_modules/
+vendor/
+frontend/dist/
+backend/storage/app/temp_kuitansi_*.zip
+
+# Environment secrets
+.env
+.env.*
+!.env.example

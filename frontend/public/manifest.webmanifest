@@ -1,0 +1,18 @@
+{
+  "name": "SIM-Santri Pesantren Digital",
+  "short_name": "SIM-Santri",
+  "description": "Sistem Manajemen Akademik, SPP & Dompet Cashless Santri",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F9F7",
+  "theme_color": "#4A7C59",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
