@@ -25,11 +25,39 @@ Aplikasi manajemen akademik pesantren, pembayaran SPP otomatis, dan transaksi *c
   - Ekspor rekapitulasi pembayaran & tunggakan SPP ke **Excel/CSV**, **PDF**, dan **Arsip ZIP Kuitansi Bulanan** (`FR-14`).
   - Ekspor laporan arus kas kantin & rekonsiliasi *settlement* per unit kantin/koperasi ke **Excel/CSV** dan **PDF** (`FR-14`).
 
-## Cara Menjalankan Aplikasi
+## Cara Menjalankan Aplikasi (Lokal)
 
 Klik dua kali **`start-dev.bat`** atau buka:
 - **Frontend React JS PWA:** `http://127.0.0.1:5173`
 - **Backend Laravel API:** `http://127.0.0.1:8000`
+
+*(Jika melakukan perubahan kode React JS di `frontend/`, jalankan **`build-production.bat`** sebelum `git commit && git push` agar hasil build `index.html` & `assets/` di root ikut terbarui di server hosting).*
+
+## Panduan Deploy Production di Hostinger (`LiteSpeed / Apache`)
+
+Repositori ini telah dikonfigurasi siap jalan pada satu domain/subdomain Hostinger (`public_html`) melalui root `.htaccess`, `index.html` (React JS SPA), dan `index.php` (gateway Laravel `/api/*`):
+
+1. **Ubah Versi PHP Subdomain ke PHP 8.3 atau 8.4**
+   - Masuk ke **Hostinger hPanel** → pilih website/subdomain → **Advanced → PHP Configuration** → pilih **PHP 8.3** atau **PHP 8.4** → klik **Update**.
+2. **Tarik Kode Terbaru dari GitHub**
+   - Melalui menu **Git** di hPanel (klik **Deploy**) atau via **SSH Terminal**:
+     ```bash
+     cd domains/bintangtimurprestasi.com/public_html/pesantren  # sesuaikan path folder subdomain Anda
+     git pull origin main
+     ```
+3. **Jalankan Script Otomatis Backend & Database via SSH**
+   - Pertama kali:
+     ```bash
+     bash deploy-hostinger.sh
+     ```
+   - Edit `backend/.env` (`nano backend/.env`) dan isi `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` sesuai database MySQL yang Anda buat di Hostinger hPanel.
+   - Jalankan sekali lagi untuk migrasi & data awal:
+     ```bash
+     bash deploy-hostinger.sh
+     ```
+4. **(Opsional) Cron Job Tagihan SPP Otomatis Tanggal 1**
+   - Tambahkan di hPanel → **Advanced → Cron Jobs** (setiap menit atau harian):
+     `cd /path/folder/subdomain/backend && /opt/alt/php83/usr/bin/php artisan schedule:run >> /dev/null 2>&1`
 
 ## Akun Demo (Password: `password123` | PIN Kartu Santri: `1234`)
 

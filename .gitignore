@@ -4,7 +4,7 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Dependencies & Build Outputs
+# Dependencies & Local Build Scratch
 node_modules/
 vendor/
 frontend/dist/
@@ -14,3 +14,4 @@ backend/storage/app/temp_kuitansi_*.zip
 .env
 .env.*
 !.env.example
+!.env.production.example

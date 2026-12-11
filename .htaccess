@@ -1,0 +1,24 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Teruskan header Authorization Bearer agar Laravel Sanctum berjalan di LiteSpeed / CGI Hostinger
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Blokir akses publik langsung ke folder kode sumber internal & file sensitif
+    RewriteRule ^(\.git|backend|frontend)(/|$) - [F,L]
+    RewriteRule ^(README\.md|deploy-hostinger\.sh|start-dev\.bat|build-production\.bat|\.gitignore|\.gitattributes)$ - [F,L]
+
+    # Arahkan seluruh endpoint REST API (/api/*) dan healthcheck (/up) ke Laravel entry point (index.php)
+    RewriteRule ^(api(/.*)?|up)$ index.php [L,QSA]
+
+    # Layani file aset statis hasil build React JS (assets/*, icon.svg, manifest.webmanifest, sw.js) secara langsung
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Fallback seluruh route lainnya (/login, /admin, /wali, /ustadz, /kasir) ke SPA React JS (index.html)
+    RewriteRule ^ index.html [L]
+</IfModule>
